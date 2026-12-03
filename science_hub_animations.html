@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مختبر المعرفة | الموسوعة العلمية الذكية</title>
+<style>
+:root{--bg:#081522;--panel:#102437;--panel2:#153149;--line:#25465e;--cyan:#55d6d0;--mint:#9df0d0;--text:#eef8ff;--muted:#a8bfce;--gold:#ffd27a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#16354b 0,transparent 32%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+header{padding:28px 5vw 22px;border-bottom:1px solid var(--line);background:#091a29dd}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--cyan),#6688ff);display:grid;place-items:center;color:#071725;font-size:25px;font-weight:bold}
+h1{font-size:clamp(23px,4vw,34px);margin:0}header p{color:var(--muted);margin:5px 0 0}
+main{max-width:1120px;margin:auto;padding:25px 5vw 60px}.hero{padding:24px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#12344a,#102438 65%,#172c49);display:flex;justify-content:space-between;gap:20px;align-items:center}.hero h2{margin:0 0 8px;font-size:25px}.hero p{margin:0;color:var(--muted)}.orb{font-size:62px;filter:drop-shadow(0 0 20px #55d6d077)}
+nav{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}.tab,button{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 15px;border-radius:12px;cursor:pointer;font:inherit}.tab.active,button.primary{background:var(--cyan);color:#08202b;border-color:var(--cyan);font-weight:bold}.tab:hover,button:hover{filter:brightness(1.12)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0}.section-title{margin:0 0 5px;font-size:22px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px;margin-top:16px}.card{background:#0c1e2d;border:1px solid var(--line);border-radius:15px;padding:16px}.card .emoji{font-size:29px}.card h3{margin:4px 0}.card p{margin:5px 0;color:var(--muted);font-size:14px}
+input,textarea,select{width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);background:#091a28;color:var(--text);font:inherit;margin:7px 0 12px}textarea{min-height:100px;resize:vertical}label{font-weight:bold}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}.answer{white-space:pre-wrap;background:#0a1c2b;border:1px solid var(--line);border-right:4px solid var(--cyan);border-radius:12px;padding:15px;margin-top:13px}.hidden{display:none}
+.poster{background:#f2f7fb;color:#122b3d;border-radius:15px;padding:22px;text-align:center;min-height:230px}.poster h2{font-size:27px;color:#126c7a}.poster .poster-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-top:15px}.poster-facts div{background:#dceef1;border-radius:10px;padding:10px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:35px}
+.small{font-size:12px;color:var(--muted)}.pill{display:inline-block;color:var(--mint);border:1px solid #39756e;border-radius:20px;padding:2px 9px;font-size:12px}
+.article-thumb{width:100%;height:138px;object-fit:cover;border-radius:12px;margin-bottom:10px}.article-detail-img{width:100%;max-height:270px;object-fit:cover;border-radius:14px;margin-bottom:12px}.fact-box{background:#163b43;border:1px solid #34776d;border-radius:12px;padding:13px;margin:12px 0}.card{overflow:hidden}@media(max-width:600px){.hero{align-items:flex-start}.orb{font-size:44px}.panel{padding:15px}}
+
+.home-heading{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:10px 4px 18px}
+.home-orbit{font-size:66px;filter:drop-shadow(0 0 20px #55d6d077);animation:floaty 4s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-7px) rotate(5deg)}}
+.home-search{display:flex;align-items:center;gap:10px;background:#091a28;border:1px solid var(--line);border-radius:14px;padding:0 13px;margin:12px 0 18px}
+.home-search span{font-size:25px;color:var(--cyan)}.home-search input{border:0;margin:0;background:transparent;outline:none}
+.home-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 25px}
+.home-stats div{background:#0c1e2d;border:1px solid var(--line);border-radius:13px;padding:12px;text-align:center}
+.home-stats b{display:block;font-size:24px;color:var(--cyan)}.home-stats span{font-size:12px;color:var(--muted)}
+.home-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 0 10px}
+.home-section-head h3{margin:0}.home-section-head p{margin:2px 0}
+.home-topic{transition:transform .2s,border-color .2s,box-shadow .2s}.home-topic:hover{box-shadow:0 8px 25px #0004}
+.home-ai-strip{display:flex;align-items:center;gap:13px;background:linear-gradient(100deg,#123b48,#142844);border:1px solid #326276;border-radius:15px;padding:15px;margin-top:20px}
+.home-ai-strip .emoji{font-size:30px}.home-ai-strip p{margin:2px 0;color:var(--muted);font-size:13px}.home-ai-strip button{margin-right:auto}
+.tap-wiggle{animation:tapWiggle .34s ease-in-out}
+@keyframes tapWiggle{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-2px) rotate(-.45deg)}45%{transform:translateX(2px) rotate(.45deg)}70%{transform:translateX(-1px) rotate(-.2deg)}}
+.answer-cheer{color:#a9f5d3;font-weight:bold}
+@media(max-width:600px){.home-heading{align-items:flex-start}.home-orbit{font-size:48px}.home-ai-strip{flex-wrap:wrap}.home-ai-strip button{margin-right:0}.home-stats span{font-size:11px}}
+
+
+/* حركات خفيفة لتحسين التفاعل دون تشتيت */
+.page:not(.hidden){animation:pageAppear .32s ease-out both}
+@keyframes pageAppear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.card{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.card:hover{transform:translateY(-4px);border-color:#55d6d0;box-shadow:0 10px 24px #0003}
+.article-thumb,.article-detail-img{transition:transform .35s ease,filter .35s ease}
+.card:hover .article-thumb{transform:scale(1.025);filter:saturate(1.08)}
+button,.tab{transition:transform .16s ease,filter .18s ease,background-color .18s ease,box-shadow .18s ease}
+button:hover,.tab:hover{transform:translateY(-2px);box-shadow:0 5px 14px #0003}
+button:active,.tab:active{transform:scale(.97)}
+.logo{animation:logoGlow 3.8s ease-in-out infinite alternate}
+@keyframes logoGlow{from{box-shadow:0 0 0 #55d6d000}to{box-shadow:0 0 17px #55d6d055}}
+.fact-box{animation:softReveal .4s ease-out both}
+@keyframes softReveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">✦</div><div><h1>مختبر المعرفة</h1><p>الموسوعة العلمية الذكية</p></div></div></header>
+<main>
+<section class="hero"><div><span class="pill">إصدار تجريبي 1.0</span><h2>اسأل. اكتشف. جرّب.</h2><p>مساحة تفاعلية لاستكشاف العلوم وصناعة أفكارك العلمية.</p></div><div class="orb">⚗️</div></section>
+<nav>
+<button class="tab active" data-page="home">الرئيسية</button><button class="tab" data-page="encyclopedia">الموسوعة</button><button class="tab" data-page="assistant">المساعد الذكي</button><button class="tab" data-page="poster">مصمم اللوحات</button><button class="tab" data-page="quiz">اختبر معلوماتك</button>
+</nav>
+<section id="home" class="page panel">
+<div class="home-heading">
+ <div><span class="pill">المكتبة العلمية التفاعلية</span><h2 class="section-title" style="font-size:29px;margin-top:9px">اكتشفي العالم من حولك</h2>
+ <p class="muted">مقالات مصوّرة، حقائق مدهشة، وتجارب معرفية في مكان واحد.</p></div>
+ <div class="home-orbit">⚛️</div>
+</div>
+<div class="home-search"><span>⌕</span><input id="homeSearch" placeholder="ابحثي عن كوكب، خلية، ذرة، ظاهرة..." aria-label="البحث في الموسوعة"></div>
+<div class="home-stats">
+ <div><b>20</b><span>مقالاً علمياً</span></div><div><b>5</b><span>مجالات معرفية</span></div><div><b>∞</b><span>أسئلة واكتشافات</span></div>
+</div>
+<div class="home-section-head"><div><h3>تصفحي المجالات</h3><p class="muted">اختاري المجال الذي يثير فضولك</p></div></div>
+<div class="grid home-fields">
+ <div class="card home-topic" role="button" tabindex="0" data-topic="الفضاء"><div class="emoji">🌌</div><h3>الفضاء والفلك</h3><p>النجوم والكواكب والمجرات وأسرار الكون.</p><button type="button">استكشفي المجال</button></div>
+ <div class="card home-topic" role="button" tabindex="0" data-topic="الأحياء"><div class="emoji">🧬</div><h3>الأحياء</h3><p>الخلايا والدماغ وأجهزة الكائنات الحية.</p><button type="button">استكشفي المجال</button></div>
+ <div class="card home-topic" role="button" tabindex="0" data-topic="الكيمياء"><div class="emoji">⚗️</div><h3>الكيمياء</h3><p>الذرات والعناصر والمركبات والتفاعلات.</p><button type="button">استكشفي المجال</button></div>
+ <div class="card home-topic" role="button" tabindex="0" data-topic="الفيزياء"><div class="emoji">🧲</div><h3>الفيزياء</h3><p>الطاقة والضوء والصوت والقوى.</p><button type="button">استكشفي المجال</button></div>
+ <div class="card home-topic" role="button" tabindex="0" data-topic="علوم الأرض"><div class="emoji">🌍</div><h3>علوم الأرض</h3><p>البراكين والزلازل وكوكبنا المتغير.</p><button type="button">استكشفي المجال</button></div>
+</div>
+<div class="home-section-head"><div><h3>مختارات المختبر</h3><p class="muted">ابدئي بأحد هذه المقالات المميزة</p></div><button class="tab" id="allArticlesBtn">كل المقالات ←</button></div>
+<div id="featuredArticles" class="grid"></div>
+<div class="home-ai-strip"><div class="emoji">🤖</div><div><b>هل لديك سؤال علمي؟</b><p>اسألي المساعد العلمي واكتشفي إجابة مبسطة.</p></div><button class="primary" id="homeAssistantBtn">اسألي الآن</button></div>
+</section>
+<section id="encyclopedia" class="page panel hidden"><h2 class="section-title">الموسوعة العلمية</h2><p class="muted">استكشفي 20 مقالاً علمياً مصوراً، وابحثي بالاسم أو المجال.</p><input id="search" placeholder="ابحثي: الثقوب السوداء، الخلية، الذرة..."><div id="articles" class="grid"></div><div id="articleDetail" class="answer hidden"></div></section>
+<section id="assistant" class="page panel hidden"><h2 class="section-title">المساعد العلمي</h2><p class="muted">اكتبي سؤالاً علمياً، وسيحاول النموذج التجريبي شرحه ببساطة.</p><textarea id="question" placeholder="مثال: كيف تتكون الثقوب السوداء؟"></textarea><button class="primary" id="ask">اسأل المساعد</button><div id="reply" class="answer hidden"></div><p class="small">لتحويله إلى ذكاء اصطناعي حقيقي، نحتاج لاحقاً إلى ربطه بخدمة API عبر خادم آمن، وعدم وضع مفتاح API داخل صفحة الموقع.</p></section>
+<section id="poster" class="page panel hidden"><h2 class="section-title">مصمم اللوحات العلمية</h2><p class="muted">اكتبي موضوع اللوحة واختاري قالباً، وسيجهز لك محتوى أولياً قابلاً للطباعة.</p><div class="row"><div><label for="topic">موضوع اللوحة</label><input id="topic" placeholder="مثلاً: المجموعة الشمسية"></div><div><label for="template">القالب</label><select id="template"><option>لوحة تعليمية</option><option>حقائق سريعة</option><option>خطوات ومراحل</option></select></div></div><button class="primary" id="makePoster">أنشئي اللوحة</button><div id="posterOutput" class="hidden" style="margin-top:16px"><div class="poster" id="posterCanvas"></div><button style="margin-top:10px" onclick="window.print()">طباعة اللوحة</button></div></section>
+<section id="quiz" class="page panel hidden"><h2 class="section-title">اختبر معلوماتك</h2><p class="muted">اختاري المقال الذي قرأتِ عنه، ثم ابدئي الاختبار.</p><label for="quizArticle">اختيار المقال</label><select id="quizArticle"></select><div class="row"><button class="primary" id="startQuiz">ابدئي الاختبار</button><span id="quizScore" class="pill" style="align-self:center">النتيجة: 0 / 0</span></div><p id="quizQuestion"></p><div id="choices" class="grid"></div><div id="quizFeedback" class="answer hidden"></div><button id="nextQuestion" class="primary hidden" style="margin-top:12px">السؤال التالي</button></section>
+<footer>مختبر المعرفة • مشروع تعليمي تجريبي • تحققي من المعلومات قبل استخدامها في الأبحاث المدرسية.</footer>
+</main>
+<script>
+const data=[
+{title:"الثقوب السوداء",cat:"الفضاء",icon:"🌌",keys:["ثقب","ثقوب","سوداء","black hole"],body:"الثقب الأسود منطقة في الفضاء تكون جاذبيتها شديدة جداً، فلا يستطيع الضوء الإفلات منها بعد تجاوز حد يسمى أفق الحدث. تتكون بعض الثقوب السوداء عندما ينهار قلب نجم ضخم في نهاية حياته. يدرسها العلماء من خلال تأثيرها في النجوم والغاز والضوء المحيط بها.",fact:"الثقب الأسود لا يشفط كل شيء في الكون؛ تأثير جاذبيته يعتمد على المسافة والكتلة.",q:"ما الحد الذي لا يستطيع الضوء بعد تجاوزه الإفلات من الثقب الأسود؟",choices:["الغلاف الضوئي","أفق الحدث","الحزام الكويكبي"],correct:1,explain:"يسمى هذا الحد أفق الحدث."},
+{title:"المجموعة الشمسية",cat:"الفضاء",icon:"🪐",keys:["كواكب","الشمس","المجموعة الشمسية","planet"],body:"تتكون المجموعة الشمسية من الشمس وكل ما يرتبط بها بفعل الجاذبية، ومنها ثمانية كواكب وأقمار وكويكبات ومذنبات. ترتيب الكواكب من الشمس: عطارد، الزهرة، الأرض، المريخ، المشتري، زحل، أورانوس، نبتون.",fact:"المشتري هو أكبر كواكب المجموعة الشمسية.",q:"كم عدد كواكب المجموعة الشمسية؟",choices:["سبعة","ثمانية","تسعة"],correct:1,explain:"عدد الكواكب المعترف بها حالياً ثمانية."},
+{title:"الشمس",cat:"الفضاء",icon:"☀️",keys:["الشمس","sun"],body:"الشمس نجم يقع في مركز المجموعة الشمسية، وتنتج الطاقة في قلبها عبر الاندماج النووي؛ حيث تندمج نوى الهيدروجين لتكوين الهيليوم وتتحرر طاقة هائلة. ضوؤها وحرارتها أساسيان للحياة على الأرض.",fact:"يستغرق ضوء الشمس نحو 8 دقائق و20 ثانية ليصل إلى الأرض.",q:"ما العملية التي تنتج الطاقة في قلب الشمس؟",choices:["الاحتراق العادي","الاندماج النووي","التبخر"],correct:1,explain:"تنتج الشمس طاقتها من الاندماج النووي."},
+{title:"القمر",cat:"الفضاء",icon:"🌙",keys:["القمر","moon","اطوار"],body:"القمر هو التابع الطبيعي للأرض. نرى أطواره المختلفة لأن الجزء المضاء منه الذي نراه يتغير خلال دورانه حول الأرض. لا يصنع القمر ضوءه بنفسه، بل يعكس ضوء الشمس.",fact:"تتكرر دورة أطوار القمر في نحو 29.5 يوماً.",q:"من أين يأتي الضوء الذي نراه على سطح القمر؟",choices:["من انعكاس ضوء الشمس","من القمر نفسه","من النجوم"],correct:0,explain:"القمر يعكس ضوء الشمس ولا ينتج ضوءاً مرئياً من نفسه."},
+{title:"المجرات",cat:"الفضاء",icon:"🌠",keys:["مجرة","مجرات","درب التبانة","galaxy"],body:"المجرة تجمع هائل من النجوم والغاز والغبار والمادة المظلمة، تربطها الجاذبية. تعيش مجموعتنا الشمسية داخل مجرة درب التبانة، وهي مجرة حلزونية.",fact:"قد تحتوي المجرة الواحدة على ملايين أو مليارات أو حتى تريليونات النجوم.",q:"في أي مجرة تقع مجموعتنا الشمسية؟",choices:["أندروميدا","درب التبانة","سحابة ماجلان"],correct:1,explain:"تقع مجموعتنا الشمسية في مجرة درب التبانة."},
+{title:"الخلية",cat:"الأحياء",icon:"🧬",keys:["خلية","الخلايا","cell"],body:"الخلية هي الوحدة الأساسية في بناء الكائنات الحية ووظائفها. ينظم الغشاء الخلوي مرور المواد، وتحتوي الخلايا حقيقية النواة على نواة تحفظ معظم المادة الوراثية، وتساعد الميتوكندريا على توفير الطاقة.",fact:"هناك كائنات حية تتكون من خلية واحدة فقط، مثل كثير من أنواع البكتيريا.",q:"ما الوحدة الأساسية لبناء الكائنات الحية؟",choices:["النسيج","الخلية","العضو"],correct:1,explain:"الخلية هي الوحدة الأساسية للحياة."},
+{title:"الحمض النووي DNA",cat:"الأحياء",icon:"🧬",keys:["dna","حمض نووي","وراثة"],body:"يحمل الحمض النووي DNA التعليمات الوراثية التي تساعد على بناء الكائن الحي وتنظيم وظائف خلاياه. يتخذ شكلاً يشبه سلماً ملتفاً، ويحتوي على أربع قواعد كيميائية يرمز لها بالحروف A وT وC وG.",fact:"تسلسل القواعد في DNA يشبه لغة تعليمات تستخدمها الخلايا.",q:"ما الدور الأساسي للحمض النووي DNA؟",choices:["تخزين المعلومات الوراثية","هضم الطعام","ضخ الدم"],correct:0,explain:"يخزن DNA التعليمات الوراثية للكائن الحي."},
+{title:"الدماغ",cat:"الأحياء",icon:"🧠",keys:["دماغ","المخ","brain"],body:"الدماغ جزء رئيسي من الجهاز العصبي، يستقبل المعلومات ويعالجها وينسق كثيراً من وظائف الجسم، مثل الحركة والتفكير والذاكرة والتنفس. تتواصل خلاياه العصبية عبر إشارات كهربائية وكيميائية.",fact:"الدماغ يستهلك جزءاً كبيراً من طاقة الجسم رغم أن حجمه صغير مقارنة بالجسم.",q:"ما الخلايا المتخصصة في نقل الإشارات العصبية؟",choices:["الخلايا العصبية","خلايا العظم","خلايا الدم الحمراء"],correct:0,explain:"الخلايا العصبية تنقل المعلومات في الجهاز العصبي."},
+{title:"القلب والدورة الدموية",cat:"الأحياء",icon:"❤️",keys:["القلب","الدم","الدورة الدموية","heart"],body:"القلب عضلة تضخ الدم عبر الأوعية الدموية. تنقل الدورة الدموية الأكسجين والمواد الغذائية إلى الخلايا، وتساعد على نقل بعض الفضلات وثاني أكسيد الكربون بعيداً عنها.",fact:"يتكون قلب الإنسان من أربع حجرات: أذينين وبطينين.",q:"ما الوظيفة الأساسية للقلب؟",choices:["إنتاج الأكسجين","ضخ الدم","هضم الغذاء"],correct:1,explain:"يضخ القلب الدم إلى أنحاء الجسم."},
+{title:"الجهاز التنفسي",cat:"الأحياء",icon:"🫁",keys:["تنفس","الرئتين","الجهاز التنفسي","lungs"],body:"يساعد الجهاز التنفسي الجسم على إدخال الأكسجين والتخلص من ثاني أكسيد الكربون. يحدث تبادل الغازات في الحويصلات الهوائية الدقيقة داخل الرئتين، حيث ينتقل الأكسجين إلى الدم.",fact:"تحتوي الرئتان على ملايين الحويصلات الهوائية لزيادة مساحة تبادل الغازات.",q:"أين يحدث معظم تبادل الغازات في الرئتين؟",choices:["القصبة الهوائية","الحويصلات الهوائية","الحنجرة"],correct:1,explain:"تحدث عملية تبادل الغازات في الحويصلات الهوائية."},
+{title:"الذرة",cat:"الكيمياء",icon:"⚛️",keys:["ذرة","الذرات","atom"],body:"الذرة أصغر وحدة من العنصر تحتفظ بخصائصه الكيميائية. تتكون نواتها من بروتونات موجبة ونيوترونات متعادلة، وتوجد الإلكترونات سالبة الشحنة في مناطق حول النواة. يحدد عدد البروتونات نوع العنصر.",fact:"ذرات العنصر الواحد لها العدد نفسه من البروتونات.",q:"أي جسيم يحمل شحنة سالبة؟",choices:["البروتون","الإلكترون","النيوترون"],correct:1,explain:"الإلكترون يحمل شحنة سالبة."},
+{title:"الجدول الدوري",cat:"الكيمياء",icon:"🧪",keys:["الجدول الدوري","عناصر","periodic"],body:"الجدول الدوري ينظم العناصر الكيميائية وفق العدد الذري وخصائصها المتكررة. تساعد صفوفه وأعمدته العلماء والطلاب على فهم أوجه التشابه والاختلاف بين العناصر.",fact:"العدد الذري يساوي عدد البروتونات في نواة الذرة.",q:"على أي أساس ترتب العناصر في الجدول الدوري الحديث؟",choices:["العدد الذري","اللون","الحالة الفيزيائية فقط"],correct:0,explain:"ترتب العناصر تصاعدياً حسب العدد الذري."},
+{title:"الماء",cat:"الكيمياء",icon:"💧",keys:["الماء","h2o","water"],body:"الماء مركب كيميائي صيغته H₂O، ويتكون جزيئه من ذرتي هيدروجين وذرة أكسجين. يتميز بقدرته على إذابة مواد كثيرة، وله دور مهم في تنظيم حرارة الأرض وقيام العمليات الحيوية.",fact:"الجليد أقل كثافة من الماء السائل، لذلك يطفو على سطحه.",q:"ما الصيغة الكيميائية للماء؟",choices:["CO₂","H₂O","O₂"],correct:1,explain:"يتكون الماء من ذرتي هيدروجين وذرة أكسجين."},
+{title:"الأحماض والقواعد",cat:"الكيمياء",icon:"🧫",keys:["احماض","الأحماض","قواعد","ph"],body:"الأحماض والقواعد فئتان من المواد تختلفان في سلوكهما الكيميائي. يقيس مقياس الرقم الهيدروجيني pH مدى حمضية المحلول أو قاعديته؛ وتكون القيمة 7 متعادلة تقريباً في الماء النقي عند درجة حرارة الغرفة.",fact:"عصير الليمون حمضي، بينما محلول الصابون غالباً قاعدي.",q:"ماذا تعني قيمة pH تساوي 7 تقريباً في الماء النقي؟",choices:["متعادل","حمضي قوي","قاعدي قوي"],correct:0,explain:"القيمة 7 تقريباً متعادلة."},
+{title:"الجاذبية",cat:"الفيزياء",icon:"🧲",keys:["جاذبية","الجاذبيه","gravity"],body:"الجاذبية تفاعل يجذب الأجسام التي لها كتلة بعضها نحو بعض. وهي التي تساعد على إبقاء الكواكب في مداراتها حول الشمس وتجعل الأشياء تسقط نحو سطح الأرض. وصف نيوتن الجاذبية بقانون، وقدم أينشتاين تفسيراً أعمق لها ضمن النسبية العامة.",fact:"الجاذبية على سطح القمر أضعف من الجاذبية على سطح الأرض.",q:"ما القوة التي تساعد على بقاء الكواكب في مداراتها حول الشمس؟",choices:["الاحتكاك","الجاذبية","المغناطيسية"],correct:1,explain:"الجاذبية هي التي تربط الكواكب بالشمس في مداراتها."},
+{title:"الضوء",cat:"الفيزياء",icon:"💡",keys:["ضوء","الضوء","light"],body:"الضوء شكل من أشكال الإشعاع الكهرومغناطيسي، ويمكنه الانتقال في الفراغ. ينتقل الضوء في الفراغ بسرعة تقارب 300 ألف كيلومتر في الثانية، ويتفاعل مع المواد بالانعكاس والانكسار والامتصاص.",fact:"ضوء الشمس أبيض تقريباً، ويمكن تحليل جزء من ألوانه باستخدام منشور زجاجي.",q:"هل يحتاج الضوء إلى الهواء لكي ينتقل؟",choices:["نعم دائماً","لا، ينتقل في الفراغ","يحتاج إلى الماء"],correct:1,explain:"الضوء يستطيع الانتقال في الفراغ."},
+{title:"الكهرباء",cat:"الفيزياء",icon:"⚡",keys:["كهرباء","الكهرباء","electricity"],body:"الكهرباء ترتبط بوجود الشحنات الكهربائية وحركتها. في الدائرة الكهربائية البسيطة، يؤدي إغلاق المسار إلى مرور التيار إذا توفرت طاقة كهربائية ومواد موصلة مناسبة.",fact:"النحاس يستخدم كثيراً في الأسلاك لأنه موصل جيد للكهرباء.",q:"أي مادة تستخدم كثيراً في الأسلاك بسبب توصيلها الجيد للكهرباء؟",choices:["الخشب","النحاس","المطاط"],correct:1,explain:"النحاس موصل جيد للكهرباء."},
+{title:"الصوت",cat:"الفيزياء",icon:"🔊",keys:["صوت","الصوت","sound"],body:"الصوت موجة ميكانيكية تنتج عن اهتزاز الأجسام وتنتقل عبر وسط مثل الهواء أو الماء أو المواد الصلبة. لا ينتقل الصوت في الفراغ لأنه يحتاج إلى جسيمات تنقل الاهتزاز.",fact:"ينتقل الصوت في الماء عادة أسرع من انتقاله في الهواء.",q:"لماذا لا ينتقل الصوت في الفراغ؟",choices:["لأنه يحتاج إلى وسط مادي","لأنه ضوء","لأن الفراغ بارد"],correct:0,explain:"الصوت موجة ميكانيكية تحتاج إلى وسط مادي."},
+{title:"البراكين",cat:"علوم الأرض",icon:"🌋",keys:["بركان","البراكين","volcano"],body:"البركان فتحة أو منطقة في القشرة الأرضية تخرج منها مواد مثل الحمم والغازات والرماد. ترتبط البراكين بحركة الصفائح التكتونية ومناطق ضعف في القشرة الأرضية.",fact:"تسهم بعض المواد البركانية بعد تجويتها في تكوين تربة غنية بالمعادن.",q:"ما اسم الصخور المنصهرة عندما تصل إلى سطح الأرض؟",choices:["الحمم البركانية","الثلج","الرمل"],correct:0,explain:"تسمى الصخور المنصهرة على السطح الحمم البركانية."},
+{title:"الزلازل",cat:"علوم الأرض",icon:"🌍",keys:["زلزال","الزلازل","earthquake"],body:"الزلزال اهتزاز مفاجئ في الأرض ينتج غالباً عن تحرر طاقة متراكمة على طول الصدوع بسبب حركة الصخور والصفائح التكتونية. تسجل أجهزة قياس الزلازل الموجات الناتجة عنه.",fact:"تقع بؤرة الزلزال داخل الأرض، أما المركز السطحي فهو النقطة الواقعة فوقها مباشرة.",q:"ما الجهاز الذي يسجل الموجات الزلزالية؟",choices:["مقياس الحرارة","جهاز رصد الزلازل","التلسكوب"],correct:1,explain:"يسجل جهاز رصد الزلازل الاهتزازات والموجات الزلزالية."}
+];
+const pages=document.querySelectorAll(".page"),tabs=document.querySelectorAll(".tab");
+tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>x.classList.toggle("active",x===t));pages.forEach(p=>{const show=p.id===t.dataset.page;p.classList.toggle("hidden",!show);if(show){p.classList.remove("page-enter");void p.offsetWidth;p.classList.add("page-enter");}});});
+document.querySelectorAll(".home-topic").forEach(card=>{
+ const openSection=()=>{
+  document.querySelector('[data-page="encyclopedia"]').click();
+  const term=card.dataset.topic;
+  document.getElementById("search").value=term;
+  renderArticles(term);
+  document.getElementById("articleDetail").classList.add("hidden");
+ };
+ card.addEventListener("click",openSection);
+ card.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();openSection();}});
+});
+function articleArt(a){
+ const palettes={"الفضاء":["#172d67","#4dd9d0"],"الأحياء":["#14594e","#9df0d0"],"الكيمياء":["#553078","#d6a4ff"],"الفيزياء":["#164d70","#75d5ff"],"علوم الأرض":["#69402d","#ffc078"]};
+ const c=palettes[a.cat]||["#24415a","#55d6d0"];
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="${c[0]}"/><stop offset="1" stop-color="#081522"/></linearGradient><radialGradient id="r"><stop stop-color="${c[1]}" stop-opacity=".65"/><stop offset="1" stop-color="${c[1]}" stop-opacity="0"/></radialGradient></defs><rect width="640" height="260" rx="24" fill="url(#g)"/><circle cx="500" cy="90" r="130" fill="url(#r)"/><circle cx="120" cy="210" r="80" fill="url(#r)"/><path d="M0 215 Q150 170 290 220 T640 190" fill="none" stroke="${c[1]}" stroke-opacity=".35" stroke-width="3"/><text x="320" y="160" text-anchor="middle" font-size="104">${a.icon}</text><text x="320" y="225" text-anchor="middle" font-size="22" fill="#ffffff" font-family="Arial">SCIENCE HUB • ${a.cat}</text></svg>`;
+ return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
+}
+function renderArticles(q=""){
+ const box=document.getElementById("articles");box.innerHTML="";
+ data.filter(a=>(a.title+" "+a.cat+" "+a.keys.join(" ")).toLowerCase().includes(q.toLowerCase())).forEach(a=>{
+  let d=document.createElement("div");d.className="card";
+  d.innerHTML=`<img class="article-thumb" src="${articleArt(a)}" alt="رسم توضيحي عن ${a.title}"><span class="pill">${a.cat}</span><h3>${a.icon} ${a.title}</h3><p>${a.body.slice(0,105)}...</p><button>اقرئي المقال</button>`;
+  const openArticle=()=>{
+   let x=document.getElementById("articleDetail");x.classList.remove("hidden");x.classList.remove("tap-wiggle");void x.offsetWidth;x.classList.add("tap-wiggle");
+   x.innerHTML=`<button type="button" id="articleBackButton" class="primary">← رجوع إلى المقالات</button><img class="article-detail-img" src="${articleArt(a)}" alt="رسم توضيحي عن ${a.title}"><h2>${a.icon} ${a.title}</h2><span class="pill">${a.cat}</span><p>${a.body}</p><div class="fact-box"><b>هل تعلمين؟</b><br>${a.fact}</div><button class="primary" id="articleQuizButton">اختبري معلوماتك عن هذا المقال</button>`;
+   x.querySelector("#articleBackButton").onclick=()=>{x.classList.add("hidden");document.getElementById("articles").scrollIntoView({behavior:"smooth",block:"start"});};
+   x.querySelector("#articleQuizButton").onclick=()=>{document.querySelector('[data-page="quiz"]').click();document.getElementById("quizArticle").value=String(data.indexOf(a));beginQuiz();};
+   x.scrollIntoView({behavior:"smooth",block:"nearest"});
+  };
+  d.onclick=openArticle;d.querySelector("button").onclick=(ev)=>{ev.stopPropagation();openArticle();};d.tabIndex=0;
+  d.onkeydown=(ev)=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();openArticle();}};
+  box.appendChild(d);
+ });
+}
+renderArticles();document.getElementById("search").oninput=e=>renderArticles(e.target.value);
+
+function openArticleByIndex(i){const a=data[i];if(!a)return;document.querySelector('[data-page="encyclopedia"]').click();document.getElementById("search").value="";renderArticles("");let cards=[...document.querySelectorAll("#articles .card")];let card=cards[i];if(card)card.click();}
+function renderFeatured(){const box=document.getElementById("featuredArticles");if(!box)return;box.innerHTML="";[0,1,5,10].forEach(i=>{const a=data[i];let d=document.createElement("div");d.className="card featured-card";d.innerHTML=`<img class="article-thumb" src="${articleArt(a)}" alt="رسم عن ${a.title}"><span class="pill">${a.cat}</span><h3>${a.icon} ${a.title}</h3><p>${a.fact}</p><button>افتحي المقال</button>`;d.onclick=()=>openArticleByIndex(i);d.querySelector("button").onclick=e=>{e.stopPropagation();openArticleByIndex(i);};box.appendChild(d);});}
+const homeSearch=document.getElementById("homeSearch");
+if(homeSearch)homeSearch.addEventListener("keydown",e=>{if(e.key==="Enter"){document.querySelector('[data-page="encyclopedia"]').click();document.getElementById("search").value=homeSearch.value;renderArticles(homeSearch.value);}});
+document.getElementById("allArticlesBtn")?.addEventListener("click",()=>document.querySelector('[data-page="encyclopedia"]').click());
+document.getElementById("homeAssistantBtn")?.addEventListener("click",()=>document.querySelector('[data-page="assistant"]').click());
+
+renderFeatured();
+function answer(q){let s=q.toLowerCase();let found=data.find(a=>a.keys.some(k=>s.includes(k.toLowerCase()))||s.includes(a.title.toLowerCase()));if(found)return "إليك شرحاً مبسطاً عن "+found.title+":\n\n"+found.body+"\n\nهل تريدين معرفة المزيد؟ ابحثي عن الموضوع في الموسوعة.";if(s.includes("معلومة")||s.includes("عشو")){let a=data[Math.floor(Math.random()*data.length)];return "معلومة علمية: "+a.body;}return "أستطيع حالياً شرح موضوعات مثل الثقوب السوداء، المجموعة الشمسية، الخلية، الذرة، الجاذبية وDNA. جرّبي كتابة أحد هذه الموضوعات في سؤالك.\n\nملاحظة: أنا مساعد تجريبي محدود، وقد لا أفهم كل صياغة للسؤال."}
+document.getElementById("ask").onclick=()=>{let q=document.getElementById("question").value.trim(),r=document.getElementById("reply");r.classList.remove("hidden");r.textContent=q?answer(q):"اكتبي سؤالاً أولاً.";};
+document.getElementById("makePoster").onclick=()=>{let topic=document.getElementById("topic").value.trim();if(!topic){alert("اكتبي موضوع اللوحة أولاً");return;}let a=data.find(x=>x.keys.some(k=>topic.toLowerCase().includes(k.toLowerCase()))||topic.includes(x.title));let title=a?a.title:topic;let body=a?a.body:"اكتبي هنا تعريفاً موثوقاً للموضوع، ثم أضيفي أهم الحقائق والأمثلة العلمية. هذا القالب يساعدك على تنظيم اللوحة ولا ينشئ بحثاً موثقاً تلقائياً.";let template=document.getElementById("template").value;let facts=a?`<div>${a.cat}<br><b>المجال العلمي</b></div><div>معلومة أساسية<br><b>اقرئي الشرح</b></div><div>اكتشاف مستمر<br><b>اسألي وتحققي</b></div>`:`<div>التعريف<br><b>ما هو؟</b></div><div>الأهمية<br><b>لماذا ندرسه؟</b></div><div>حقائق<br><b>أضيفي معلومة</b></div>`;document.getElementById("posterCanvas").innerHTML=`<div style="font-size:13px;letter-spacing:2px">مختبر المعرفة • ${template}</div><h2>${title}</h2><p style="font-size:17px">${body}</p><div class="poster-facts">${facts}</div><p style="font-size:12px;margin-top:20px">إعداد اللوحة العلمية • راجعي المصادر قبل التسليم</p>`;document.getElementById("posterOutput").classList.remove("hidden");};
+const quizSelect=document.getElementById("quizArticle");
+data.forEach((a,i)=>{let o=document.createElement("option");o.value=i;o.textContent=a.title+" • "+a.cat;quizSelect.appendChild(o);});
+let quizArticle=null,quizAnswered=false,score=0,asked=0,quizQuestions=[],questionIndex=0;
+function buildQuizQuestions(article){
+ const base=[{q:article.q,choices:article.choices,correct:article.correct,explain:article.explain}];
+ const articleIndex=data.indexOf(article);
+ const distractors=[data[(articleIndex+5)%data.length].fact,data[(articleIndex+11)%data.length].fact];
+ const factChoices=[article.fact,...distractors];
+ const factCorrect=0;
+ base.push({q:"أي العبارات التالية صحيحة عن "+article.title+"؟",choices:factChoices,correct:factCorrect,explain:article.fact});
+ const bodyChoices=[article.body.split(".")[0],data[(articleIndex+7)%data.length].body.split(".")[0],data[(articleIndex+13)%data.length].body.split(".")[0]];
+ base.push({q:"أي وصف يرتبط بموضوع "+article.title+"؟",choices:bodyChoices,correct:0,explain:article.body.split(".")[0]+"."});
+ return base;
+}
+function beginQuiz(){
+ quizArticle=data[Number(quizSelect.value)]||data[0];score=0;asked=0;questionIndex=0;
+ quizQuestions=buildQuizQuestions(quizArticle);
+ document.getElementById("quizScore").textContent="النتيجة: 0 / "+quizQuestions.length;
+ document.getElementById("quizEndMessage")?.remove();
+ showArticleQuestion();
+}
+function showArticleQuestion(){
+ quizAnswered=false;
+ const q=quizQuestions[questionIndex];
+ document.getElementById("quizQuestion").textContent="سؤال "+(questionIndex+1)+" من "+quizQuestions.length+" • "+quizArticle.title+"\n"+q.q;
+ let c=document.getElementById("choices");c.innerHTML="";
+ q.choices.forEach((v,i)=>{
+  let b=document.createElement("button");b.textContent=v;b.onclick=()=>{
+   if(quizAnswered)return;quizAnswered=true;asked++;let good=i===q.correct;if(good)score++;
+   document.getElementById("quizScore").textContent="النتيجة: "+score+" / "+asked;
+   document.querySelectorAll("#choices button").forEach((x,j)=>{x.disabled=true;if(j===q.correct)x.classList.add("correct");else if(j===i&&!good)x.classList.add("wrong");});
+   let f=document.getElementById("quizFeedback");f.classList.remove("hidden");
+   f.innerHTML=good?'<span class="answer-cheer">رائع! إجابة صحيحة، استمري بهذا التركيز!</span><br>'+q.explain:'لا بأس، التعلم يبدأ بالمحاولة. الإجابة الصحيحة: '+q.explain;
+   let next=document.getElementById("nextQuestion");next.classList.remove("hidden");
+   next.textContent=questionIndex===quizQuestions.length-1?"عرض النتيجة":"السؤال التالي";
+  };c.appendChild(b);
+ });
+ document.getElementById("quizFeedback").classList.add("hidden");
+ document.getElementById("nextQuestion").classList.add("hidden");
+}
+document.getElementById("startQuiz").onclick=beginQuiz;
+document.getElementById("nextQuestion").onclick=()=>{
+ if(!quizAnswered)return;
+ if(questionIndex<quizQuestions.length-1){questionIndex++;showArticleQuestion();}
+ else{
+  document.getElementById("nextQuestion").classList.add("hidden");
+  let end=document.getElementById("quizEndMessage");if(end)end.remove();
+  end=document.createElement("div");end.id="quizEndMessage";end.className="answer";
+  end.textContent="انتهى الاختبار! نتيجتك: "+score+" من "+asked+". اختاري مقالاً آخر لتجربة جديدة.";
+  document.getElementById("quizFeedback").after(end);
+ }
+};</script>
+</body></html>
